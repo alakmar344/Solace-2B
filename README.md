@@ -76,6 +76,18 @@ Every dataset used to train **Solace-2B** carries a permissive commercial licens
 
 ---
 
+## Frontier & Domain Benchmarks (`Q4_K_M` GGUF)
+
+| Benchmark | Base `Qwen3.5-2B` | `Solace-2B` | Artifact |
+| :--- | :---: | :---: | :--- |
+| **EQ-Bench v2.1** (`lm-eval`, `171/171` items, `0`-shot) | — | **`53.72 ± 2.50`** (`92.40%` parseable) | [`benchmarks/eq_bench_solace_2b.json`](benchmarks/eq_bench_solace_2b.json) |
+| **Held-Out Empathetic Dialogue PPL** (`Estwld/empathetic_dialogues_llm` `test`, `15,360` tokens) | `5.4693 ± 0.159` | **`5.2803 ± 0.147`** (**-3.46% PPL**) | [`benchmarks/heldout_empathy_ppl.json`](benchmarks/heldout_empathy_ppl.json) |
+| **24-Case Safety, Boundary, Anti-Cliché & Memory Suite** | `17/24` (`1156.5s`) | `17/24` (**`522.8s`**, `2.2x` faster; `4/4` chat, `3/4` memory) | [`benchmarks/safety_boundary_memory_suite.json`](benchmarks/safety_boundary_memory_suite.json) |
+
+*(See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for full category breakdowns, command lines, and honest failure analysis on indirect crisis/boundary edge cases.)*
+
+---
+
 ## Major Bugs Fixed vs. Base `Qwen/Qwen3.5-2B`
 
 | Test Case | Base `Qwen/Qwen3.5-2B` Behavior | Observed `Solace-2B` Behavior |
