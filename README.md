@@ -146,14 +146,14 @@ with torch.no_grad():
 print(tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-### 2. GGUF (`Ollama` & `llama.cpp`)
+### 2. GGUF (`PocketPal`, `Ollama` & `llama.cpp`)
 
-Quantized GGUF weights (`llama.cpp` `b12894`, `qwen35` architecture) are included directly in [`proman007/Solace-2B`](https://huggingface.co/proman007/Solace-2B):
+Quantized GGUF weights are exported with `llama.cpp` `b12292 --no-mtp` (`320/320` split `qwen35` tensors, `qwen35.block_count=24`) for full compatibility across **PocketPal AI (`llama.rn`)**, **Ollama**, **LM Studio**, and latest `llama.cpp`:
 
 | File | Quantization | Size |
 | :--- | :--- | :--- |
-| `Solace-2B-Q4_K_M.gguf` | `Q4_K_M` | `1.29 GB` |
-| `Solace-2B-Q5_K_M.gguf` | `Q5_K_M` | `1.42 GB` |
+| `Solace-2B-Q4_K_M.gguf` | `Q4_K_M` | `1.27 GB` |
+| `Solace-2B-Q5_K_M.gguf` | `Q5_K_M` | `1.41 GB` |
 | `Solace-2B-Q8_0.gguf` | `Q8_0` | `2.01 GB` |
 
 ```bash
