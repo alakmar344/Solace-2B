@@ -18,6 +18,7 @@ tags:
 - dpo
 - long-context
 - qwen3_5
+- gguf
 - commercial-friendly
 pipeline_tag: text-generation
 ---
@@ -133,7 +134,28 @@ with torch.no_grad():
 print(tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-### 2. Gradio Web Chat UI (`app.py`) & Terminal Chat (`chat.py`)
+### 2. GGUF (`Ollama` & `llama.cpp`)
+
+Quantized GGUF weights (`llama.cpp` `b12894`, `qwen35` architecture) are included directly in [`proman007/Solace-2B`](https://huggingface.co/proman007/Solace-2B):
+
+| File | Quantization | Size |
+| :--- | :--- | :--- |
+| `Solace-2B-Q4_K_M.gguf` | `Q4_K_M` | `1.29 GB` |
+| `Solace-2B-Q5_K_M.gguf` | `Q5_K_M` | `1.42 GB` |
+| `Solace-2B-Q8_0.gguf` | `Q8_0` | `2.01 GB` |
+
+```bash
+# Ollama
+ollama run hf.co/proman007/Solace-2B:Q4_K_M
+
+# llama.cpp (llama-cli)
+llama-cli -hf proman007/Solace-2B:Q4_K_M \
+  -sys "You are Solace, a warm, empathetic, human-like emotional support and reflective conversational companion." \
+  -p "I feel completely burned out and don't know where to start." \
+  --temp 0.7 --top-p 0.9 -n 768
+```
+
+### 3. Gradio Web Chat UI (`app.py`) & Terminal Chat (`chat.py`)
 
 ```bash
 pip install -r requirements.txt
